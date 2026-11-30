@@ -61,8 +61,9 @@ docker push tahaklaii09/my-app:latest
 1. Installer Jenkins : https://www.jenkins.io/download/
 2. Installer les plugins : **Git**, **Docker**, **Kubernetes**.
 3. **Manage Jenkins → Credentials** créer :
-   - `docker-hub-credentials` (username/password ou token Docker Hub), ID exact.
    - `kubeconfig` (fichier `kubeconfig` du cluster, type *Secret file*), ID exact.
+   - Le push Docker utilise le `docker login` déjà effectué sur l'hôte (le Jenkinsfile
+     n'a donc pas besoin du credential `docker-hub-credentials`).
 4. Créer un job **Pipeline** → *Pipeline script from SCM* → Git → URL du dépôt,
    chemin du script `Jenkinsfile`.
 5. Le nom d'utilisateur Docker Hub (`tahaklaii09`) est déjà renseigné dans le
@@ -80,7 +81,7 @@ kubectl get svc
 ```
 
 Le déploiement est aussi effectué automatiquement par la dernière étape du
-`Jenkinsfile` (plugin Kubernetes).
+`Jenkinsfile` : `kubectl apply` avec le credential `kubeconfig`.
 
 > **Étapes manuelles :** installer `kubectl` et disposer d'un cluster
 > (minikube : https://minikube.sigs.k8s.io/docs/start/).
@@ -111,3 +112,7 @@ Accès à l'application :
 - Serveur lié à `0.0.0.0` au lieu de `127.0.0.1` (sinon inaccessible depuis
   l'hôte et depuis Kubernetes).
 - Node 20 au lieu de Node 14 (fin de support, et nécessaire pour `node:test`).
+- Jenkins sur Windows : étapes `bat` au lieu de `sh` (pas de shell POSIX sur l'agent).
+- Déploiement via `kubectl` au lieu de `kubernetesDeploy` (plugin `kubernetes-cd` obsolète).
+- `imagePullPolicy: IfNotPresent` pour utiliser l'image chargée dans minikube
+  (`minikube image load`) et éviter un pull lent depuis Docker Hub.
