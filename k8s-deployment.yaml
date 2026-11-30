@@ -17,6 +17,7 @@ spec:
       containers:
         - name: my-app
           image: tahaklaii09/my-app:latest
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
           readinessProbe:
