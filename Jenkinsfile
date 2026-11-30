@@ -44,11 +44,11 @@ pipeline {
         stage('Deploy to Kubernetes') {
             steps {
                 script {
-                    kubernetesDeploy(
-                        kubeconfigId: 'kubeconfig',
-                        configs: 'k8s-deployment.yaml',
-                        enableConfigSubstitution: true
-                    )
+                    withCredentials([file(credentialsId: 'kubeconfig', variable: 'KUBECONFIG_FILE')]) {
+                        withEnv(["KUBECONFIG=${KUBECONFIG_FILE}"]) {
+                            bat 'kubectl apply -f k8s-deployment.yaml'
+                        }
+                    }
                 }
             }
         }
