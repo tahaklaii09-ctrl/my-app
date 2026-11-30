@@ -17,8 +17,8 @@ pipeline {
 
         stage('Install & Test') {
             steps {
-                sh 'npm install'
-                sh 'npm test'
+                bat 'npm install'
+                bat 'npm test'
             }
         }
 
@@ -34,9 +34,9 @@ pipeline {
             steps {
                 script {
                     // Le CLI Docker utilise les identifiants déjà stockés sur l'hôte (docker login).
-                    sh "docker push ${IMAGE_NAME}:${IMAGE_TAG}"
-                    sh "docker tag ${IMAGE_NAME}:${IMAGE_TAG} ${IMAGE_NAME}:latest"
-                    sh "docker push ${IMAGE_NAME}:latest"
+                    bat "docker push ${IMAGE_NAME}:${IMAGE_TAG}"
+                    bat "docker tag ${IMAGE_NAME}:${IMAGE_TAG} ${IMAGE_NAME}:latest"
+                    bat "docker push ${IMAGE_NAME}:latest"
                 }
             }
         }
