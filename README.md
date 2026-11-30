@@ -36,7 +36,7 @@ Le test est également exécuté par la pipeline Jenkins (étape `Install & Test
 git init
 git add .
 git commit -m "Add application, Dockerfile, Jenkinsfile and Kubernetes manifests"
-git remote add origin https://github.com/<votre-username>/my-app.git
+git remote add origin https://github.com/tahaklaii09-ctrl/my-app.git
 git branch -M main
 git push -u origin main
 ```
@@ -49,9 +49,9 @@ git push -u origin main
 docker build -t my-app .
 docker run -p 3000:3000 my-app
 
-docker tag my-app <votre-dockerhub-username>/my-app:latest
+docker tag my-app tahaklaii09/my-app:latest
 docker login
-docker push <votre-dockerhub-username>/my-app:latest
+docker push tahaklaii09/my-app:latest
 ```
 
 > **Étapes manuelles :** installer Docker, créer un compte sur https://hub.docker.com/signup.
@@ -65,8 +65,8 @@ docker push <votre-dockerhub-username>/my-app:latest
    - `kubeconfig` (fichier `kubeconfig` du cluster, type *Secret file*), ID exact.
 4. Créer un job **Pipeline** → *Pipeline script from SCM* → Git → URL du dépôt,
    chemin du script `Jenkinsfile`.
-5. Remplacer `YOUR_DOCKERHUB_USERNAME` dans `Jenkinsfile` et
-   `k8s-deployment.yaml` par votre identifiant Docker Hub.
+5. Le nom d'utilisateur Docker Hub (`tahaklaii09`) est déjà renseigné dans le
+   `Jenkinsfile` et le `k8s-deployment.yaml`.
 
 ## 6. Déploiement Kubernetes
 

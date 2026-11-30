@@ -16,8 +16,7 @@ spec:
     spec:
       containers:
         - name: my-app
-          # Remplacez YOUR_DOCKERHUB_USERNAME par votre identifiant Docker Hub.
-          image: YOUR_DOCKERHUB_USERNAME/my-app:latest
+          image: tahaklaii09/my-app:latest
           ports:
             - containerPort: 3000
           readinessProbe:

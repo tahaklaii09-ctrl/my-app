@@ -2,8 +2,8 @@ pipeline {
     agent any
 
     environment {
-        // Remplacez par votre nom d'utilisateur Docker Hub (ou une variable Jenkins).
-        DOCKERHUB_USERNAME = 'YOUR_DOCKERHUB_USERNAME'
+        // Docker Hub ID utilisé pour pousser l'image.
+        DOCKERHUB_USERNAME = 'tahaklaii09'
         IMAGE_NAME = "${DOCKERHUB_USERNAME}/my-app"
         IMAGE_TAG = "${env.BUILD_NUMBER}"
     }
